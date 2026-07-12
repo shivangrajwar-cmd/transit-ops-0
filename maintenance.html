@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance - TransitOps</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="logo-text">TransitOps</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vehicles.html" class="nav-link">
+                                <i class="fas fa-truck"></i>
+                                <span>Vehicles</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="drivers.html" class="nav-link">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Drivers</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="trips.html" class="nav-link">
+                                <i class="fas fa-route"></i>
+                                <span>Trips</span>
+                                <span class="badge">12</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link active">
+                                <i class="fas fa-tools"></i>
+                                <span>Maintenance</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fuel-logs.html" class="nav-link">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Fuel Logs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="expenses.html" class="nav-link">
+                                <i class="fas fa-receipt"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Davis</div>
+                        <div class="user-role">Fleet Manager</div>
+                    </div>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search maintenance records...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-action" data-toggle="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-action" onclick="ThemeManager.toggle()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="header-user">
+                        <div class="avatar">JD</div>
+                        <span class="user-name">John Davis</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Maintenance Management</h1>
+                        <p class="page-subtitle">Track and schedule vehicle maintenance</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                        <button class="btn btn-primary" data-modal="addMaintenanceModal">
+                            <i class="fas fa-plus"></i>
+                            New Record
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards -->
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: var(--spacing-xl);">
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon orange">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">8</div>
+                        <div class="kpi-card-label">In Maintenance</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon blue">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">12</div>
+                        <div class="kpi-card-label">Scheduled</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">45</div>
+                        <div class="kpi-card-label">Completed (Month)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon red">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">3</div>
+                        <div class="kpi-card-label">Overdue</div>
+                    </div>
+                </div>
+                
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <select class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="preventive">Preventive</option>
+                        <option value="corrective">Corrective</option>
+                        <option value="emergency">Emergency</option>
+                    </select>
+                    <input type="text" class="form-control table-search" placeholder="Search maintenance..." style="max-width: 300px;">
+                </div>
+                
+                <!-- Maintenance Table -->
+                <div class="card">
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Maintenance Type</th>
+                                        <th>Description</th>
+                                        <th>Date</th>
+                                        <th>Cost</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>TRK-001</strong><br><span style="font-size: var(--font-size-xs); color: var(--gray-500);">Freightliner M2</span></td>
+                                        <td><span class="badge badge-primary">Preventive</span></td>
+                                        <td>Oil change and filter replacement</td>
+                                        <td>Jan 15, 2026</td>
+                                        <td>$285</td>
+                                        <td><span class="badge badge-warning"><span class="badge-dot"></span> In Progress</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TRK-003</strong><br><span style="font-size: var(--font-size-xs); color: var(--gray-500);">Peterbilt 579</span></td>
+                                        <td><span class="badge badge-danger">Emergency</span></td>
+                                        <td>Engine overheating repair</td>
+                                        <td>Jan 12, 2026</td>
+                                        <td>$4,500</td>
+                                        <td><span class="badge badge-warning"><span class="badge-dot"></span> In Progress</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>VAN-001</strong><br><span style="font-size: var(--font-size-xs); color: var(--gray-500);">Mercedes Sprinter</span></td>
+                                        <td><span class="badge badge-primary">Preventive</span></td>
+                                        <td>Tire rotation and balance</td>
+                                        <td>Jan 10, 2026</td>
+                                        <td>$180</td>
+                                        <td><span class="badge badge-success"><span class="badge-dot"></span> Completed</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TRK-002</strong><br><span style="font-size: var(--font-size-xs); color: var(--gray-500);">Kenworth T680</span></td>
+                                        <td><span class="badge badge-info">Corrective</span></td>
+                                        <td>Brake pad replacement</td>
+                                        <td>Jan 8, 2026</td>
+                                        <td>$650</td>
+                                        <td><span class="badge badge-success"><span class="badge-dot"></span> Completed</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>VAN-002</strong><br><span style="font-size: var(--font-size-xs); color: var(--gray-500);">Ford Transit</span></td>
+                                        <td><span class="badge badge-primary">Preventive</span></td>
+                                        <td>Transmission service</td>
+                                        <td>Jan 20, 2026</td>
+                                        <td>$420</td>
+                                        <td><span class="badge badge-secondary"><span class="badge-dot"></span> Scheduled</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="pagination">
+                            <span class="pagination-info">Showing 1-5 of 89 records</span>
+                            <div class="pagination-buttons">
+                                <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+                                <button class="pagination-btn active">1</button>
+                                <button class="pagination-btn">2</button>
+                                <button class="pagination-btn">3</button>
+                                <button class="pagination-btn">...</button>
+                                <button class="pagination-btn">18</button>
+                                <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Maintenance Modal -->
+    <div class="modal" id="addMaintenanceModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000;">
+        <div class="modal-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+        <div class="modal-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--white); border-radius: var(--radius-xl); width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto;">
+            <div class="card-header" style="border-bottom: 1px solid var(--gray-200); padding: var(--spacing-lg);">
+                <h3 class="card-title">New Maintenance Record</h3>
+                <button class="btn btn-sm btn-icon btn-outline" data-close-modal><i class="fas fa-times"></i></button>
+            </div>
+            <div class="card-body" style="padding: var(--spacing-lg);">
+                <form id="addMaintenanceForm">
+                    <div class="form-group">
+                        <label>Vehicle *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Vehicle</option>
+                            <option value="1">TRK-001 - Freightliner M2</option>
+                            <option value="2">TRK-002 - Kenworth T680</option>
+                            <option value="3">TRK-003 - Peterbilt 579</option>
+                            <option value="4">VAN-001 - Mercedes Sprinter</option>
+                            <option value="5">VAN-002 - Ford Transit</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maintenance Type *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Type</option>
+                                <option value="preventive">Preventive</option>
+                                <option value="corrective">Corrective</option>
+                                <option value="emergency">Emergency</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea class="form-control" placeholder="Describe the maintenance work..." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Estimated Cost ($)</label>
+                            <input type="number" class="form-control" placeholder="e.g., 500">
+                        </div>
+                        <div class="form-group">
+                            <label>Status *</label>
+                            <select class="form-select" required>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer" style="border-top: 1px solid var(--gray-200); padding: var(--spacing-lg); display: flex; justify-content: flex-end; gap: var(--spacing-md);">
+                <button class="btn btn-secondary" data-close-modal>Cancel</button>
+                <button class="btn btn-primary" type="submit" form="addMaintenanceForm">Save Record</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script>
+        document.querySelectorAll('[data-modal]').forEach(btn => {
+            btn.addEventListener('click', () => document.getElementById(btn.dataset.modal).style.display = 'block');
+        });
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+            btn.addEventListener('click', () => btn.closest('.modal').style.display = 'none');
+        });
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', () => overlay.closest('.modal').style.display = 'none');
+        });
+    </script>
+</body>
+</html>

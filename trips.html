@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trips - TransitOps</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="logo-text">TransitOps</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vehicles.html" class="nav-link">
+                                <i class="fas fa-truck"></i>
+                                <span>Vehicles</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="drivers.html" class="nav-link">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Drivers</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="trips.html" class="nav-link active">
+                                <i class="fas fa-route"></i>
+                                <span>Trips</span>
+                                <span class="badge">12</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <i class="fas fa-tools"></i>
+                                <span>Maintenance</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fuel-logs.html" class="nav-link">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Fuel Logs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="expenses.html" class="nav-link">
+                                <i class="fas fa-receipt"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Davis</div>
+                        <div class="user-role">Fleet Manager</div>
+                    </div>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search trips...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-action" data-toggle="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-action" onclick="ThemeManager.toggle()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="header-user">
+                        <div class="avatar">JD</div>
+                        <span class="user-name">John Davis</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Trip Management</h1>
+                        <p class="page-subtitle">Create and manage fleet trips</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                        <button class="btn btn-primary" data-modal="createTripModal">
+                            <i class="fas fa-plus"></i>
+                            Create Trip
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards -->
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: var(--spacing-xl);">
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon blue">
+                                <i class="fas fa-route"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">23</div>
+                        <div class="kpi-card-label">Active Trips</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon orange">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">12</div>
+                        <div class="kpi-card-label">Pending Dispatch</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">156</div>
+                        <div class="kpi-card-label">Completed (Month)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon red">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">8</div>
+                        <div class="kpi-card-label">Cancelled (Month)</div>
+                    </div>
+                </div>
+                
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <select class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="draft">Draft</option>
+                        <option value="dispatched">Dispatched</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input type="date" class="form-control" style="max-width: 200px;">
+                    <input type="text" class="form-control table-search" placeholder="Search trips..." style="max-width: 300px;">
+                </div>
+                
+                <!-- Trips Table -->
+                <div class="card">
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Trip ID</th>
+                                        <th>Source</th>
+                                        <th>Destination</th>
+                                        <th>Vehicle</th>
+                                        <th>Driver</th>
+                                        <th>Cargo Weight</th>
+                                        <th>Distance</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>#TRP-001</strong></td>
+                                        <td>New York, NY</td>
+                                        <td>Boston, MA</td>
+                                        <td>Truck #101</td>
+                                        <td>Michael Johnson</td>
+                                        <td>15,000 lbs</td>
+                                        <td>215 mi</td>
+                                        <td><span class="badge badge-success"><span class="badge-dot"></span> Completed</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#TRP-002</strong></td>
+                                        <td>Chicago, IL</td>
+                                        <td>Detroit, MI</td>
+                                        <td>Truck #105</td>
+                                        <td>Sarah Williams</td>
+                                        <td>22,500 lbs</td>
+                                        <td>282 mi</td>
+                                        <td><span class="badge badge-info"><span class="badge-dot"></span> Dispatched</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#TRP-003</strong></td>
+                                        <td>Los Angeles, CA</td>
+                                        <td>San Francisco, CA</td>
+                                        <td>Truck #108</td>
+                                        <td>Robert Brown</td>
+                                        <td>18,000 lbs</td>
+                                        <td>382 mi</td>
+                                        <td><span class="badge badge-info"><span class="badge-dot"></span> Dispatched</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#TRP-004</strong></td>
+                                        <td>Houston, TX</td>
+                                        <td>Dallas, TX</td>
+                                        <td>Truck #112</td>
+                                        <td>James Davis</td>
+                                        <td>12,000 lbs</td>
+                                        <td>239 mi</td>
+                                        <td><span class="badge badge-warning"><span class="badge-dot"></span> Draft</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#TRP-005</strong></td>
+                                        <td>Seattle, WA</td>
+                                        <td>Portland, OR</td>
+                                        <td>Truck #115</td>
+                                        <td>Emily Chen</td>
+                                        <td>9,500 lbs</td>
+                                        <td>174 mi</td>
+                                        <td><span class="badge badge-danger"><span class="badge-dot"></span> Cancelled</span></td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="pagination">
+                            <span class="pagination-info">Showing 1-5 of 199 trips</span>
+                            <div class="pagination-buttons">
+                                <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+                                <button class="pagination-btn active">1</button>
+                                <button class="pagination-btn">2</button>
+                                <button class="pagination-btn">3</button>
+                                <button class="pagination-btn">...</button>
+                                <button class="pagination-btn">40</button>
+                                <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Create Trip Modal -->
+    <div class="modal" id="createTripModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000;">
+        <div class="modal-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+        <div class="modal-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--white); border-radius: var(--radius-xl); width: 90%; max-width: 700px; max-height: 90vh; overflow-y: auto;">
+            <div class="card-header" style="border-bottom: 1px solid var(--gray-200); padding: var(--spacing-lg);">
+                <h3 class="card-title">Create New Trip</h3>
+                <button class="btn btn-sm btn-icon btn-outline" data-close-modal><i class="fas fa-times"></i></button>
+            </div>
+            <div class="card-body" style="padding: var(--spacing-lg);">
+                <form id="createTripForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Source Location *</label>
+                            <input type="text" class="form-control" placeholder="e.g., New York, NY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination Location *</label>
+                            <input type="text" class="form-control" placeholder="e.g., Boston, MA" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Vehicle *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Vehicle</option>
+                                <option value="1">TRK-001 - Freightliner M2 (Available)</option>
+                                <option value="2">TRK-002 - Kenworth T680 (On Trip)</option>
+                                <option value="3">TRK-003 - Peterbilt 579 (In Maintenance)</option>
+                                <option value="4">VAN-001 - Mercedes Sprinter (Available)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Driver *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Driver</option>
+                                <option value="1">Michael Johnson (Available)</option>
+                                <option value="2">Sarah Williams (On Trip)</option>
+                                <option value="3">Robert Brown (Off Duty)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cargo Weight (lbs) *</label>
+                            <input type="number" class="form-control" placeholder="e.g., 15000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estimated Distance (miles) *</label>
+                            <input type="number" class="form-control" placeholder="e.g., 215" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Trip Status</label>
+                        <select class="form-select">
+                            <option value="draft">Draft</option>
+                            <option value="dispatched">Dispatched</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Status Timeline -->
+                    <div style="margin-top: var(--spacing-xl);">
+                        <label style="display: block; font-size: var(--font-size-sm); font-weight: 500; color: var(--gray-700); margin-bottom: var(--spacing-md);">Trip Status Timeline</label>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Draft Created</div>
+                                    <div class="timeline-time">Initial status</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item pending">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Dispatched</div>
+                                    <div class="timeline-time">Waiting for dispatch</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item pending">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">Completed</div>
+                                    <div class="timeline-time">Trip completed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer" style="border-top: 1px solid var(--gray-200); padding: var(--spacing-lg); display: flex; justify-content: flex-end; gap: var(--spacing-md);">
+                <button class="btn btn-secondary" data-close-modal>Cancel</button>
+                <button class="btn btn-warning">
+                    <i class="fas fa-save"></i>
+                    Save Draft
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Dispatch
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script>
+        document.querySelectorAll('[data-modal]').forEach(btn => {
+            btn.addEventListener('click', () => document.getElementById(btn.dataset.modal).style.display = 'block');
+        });
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+            btn.addEventListener('click', () => btn.closest('.modal').style.display = 'none');
+        });
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', () => overlay.closest('.modal').style.display = 'none');
+        });
+    </script>
+</body>
+</html>

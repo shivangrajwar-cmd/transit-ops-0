@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TransitOps</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="logo-text">TransitOps</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link active">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vehicles.html" class="nav-link">
+                                <i class="fas fa-truck"></i>
+                                <span>Vehicles</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="drivers.html" class="nav-link">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Drivers</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="trips.html" class="nav-link">
+                                <i class="fas fa-route"></i>
+                                <span>Trips</span>
+                                <span class="badge">12</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <i class="fas fa-tools"></i>
+                                <span>Maintenance</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fuel-logs.html" class="nav-link">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Fuel Logs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="expenses.html" class="nav-link">
+                                <i class="fas fa-receipt"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Davis</div>
+                        <div class="user-role">Fleet Manager</div>
+                    </div>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search vehicles, drivers, trips...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-action" data-toggle="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-action" onclick="ThemeManager.toggle()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="header-user">
+                        <div class="avatar">JD</div>
+                        <span class="user-name">John Davis</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Welcome back, John. Here's your fleet overview.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Trip
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon blue">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <span class="kpi-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">156</div>
+                        <div class="kpi-card-label">Active Vehicles</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <span class="kpi-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 5%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">42</div>
+                        <div class="kpi-card-label">Available Vehicles</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon orange">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <span class="kpi-card-trend down">
+                                <i class="fas fa-arrow-down"></i> 8%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">8</div>
+                        <div class="kpi-card-label">In Maintenance</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon blue">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <span class="kpi-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 18%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">23</div>
+                        <div class="kpi-card-label">Active Trips</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon orange">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span class="kpi-card-trend down">
+                                <i class="fas fa-arrow-down"></i> 3%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">12</div>
+                        <div class="kpi-card-label">Pending Trips</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon green">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <span class="kpi-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 7%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">89</div>
+                        <div class="kpi-card-label">Drivers On Duty</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon blue">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <span class="kpi-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 4%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">78%</div>
+                        <div class="kpi-card-label">Fleet Utilization</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon red">
+                                <i class="fas fa-gas-pump"></i>
+                            </div>
+                            <span class="kpi-card-trend down">
+                                <i class="fas fa-arrow-down"></i> 12%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">$24,580</div>
+                        <div class="kpi-card-label">Fuel Cost (Month)</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon orange">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <span class="kpi-card-trend up">
+                                <i class="fas fa-arrow-up"></i> 9%
+                            </span>
+                        </div>
+                        <div class="kpi-card-value">$142,350</div>
+                        <div class="kpi-card-label">Operational Cost</div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <!-- Vehicle Status Distribution -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Vehicle Status Distribution</h3>
+                            <button class="btn btn-sm btn-outline">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="vehicleStatusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Monthly Trip Overview -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Monthly Trip Overview</h3>
+                            <button class="btn btn-sm btn-outline">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="tripOverviewChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Trips & Notifications -->
+                <div class="charts-grid">
+                    <!-- Recent Trips Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Trips</h3>
+                            <a href="trips.html" class="btn btn-sm btn-outline">View All</a>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="table-container">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Trip ID</th>
+                                            <th>Route</th>
+                                            <th>Vehicle</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>#TRP-001</strong></td>
+                                            <td>New York → Boston</td>
+                                            <td>Truck #101</td>
+                                            <td><span class="badge badge-success"><span class="badge-dot"></span> Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>#TRP-002</strong></td>
+                                            <td>Chicago → Detroit</td>
+                                            <td>Truck #105</td>
+                                            <td><span class="badge badge-info"><span class="badge-dot"></span> In Progress</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>#TRP-003</strong></td>
+                                            <td>LA → San Francisco</td>
+                                            <td>Truck #108</td>
+                                            <td><span class="badge badge-info"><span class="badge-dot"></span> In Progress</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>#TRP-004</strong></td>
+                                            <td>Houston → Dallas</td>
+                                            <td>Truck #112</td>
+                                            <td><span class="badge badge-warning"><span class="badge-dot"></span> Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>#TRP-005</strong></td>
+                                            <td>Seattle → Portland</td>
+                                            <td>Truck #115</td>
+                                            <td><span class="badge badge-danger"><span class="badge-dot"></span> Cancelled</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications Panel -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Notifications</h3>
+                            <button class="btn btn-sm btn-outline">Mark All Read</button>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div class="notification-item unread">
+                                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Maintenance due for Truck #103 in 2 days</p>
+                                    <span class="notification-time">5 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon" style="background: var(--success-light); color: var(--success);">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Trip #TRP-001 completed successfully</p>
+                                    <span class="notification-time">15 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon" style="background: var(--danger-light); color: var(--danger);">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Driver license expiring in 30 days</p>
+                                    <span class="notification-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon" style="background: var(--primary-blue-lighter); color: var(--primary-blue);">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="notification-text">New vehicle added to fleet</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);">
+                                    <i class="fas fa-gas-pump"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Fuel cost exceeded budget threshold</p>
+                                    <span class="notification-time">3 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Notifications Panel (Slide-in) -->
+        <div class="notifications-panel" id="notificationsPanel">
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+                <button class="btn btn-sm btn-outline" data-close="notifications">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon" style="background: var(--warning-light); color: var(--warning);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="notification-content">
+                    <p class="notification-text">Maintenance due for Truck #103 in 2 days</p>
+                    <span class="notification-time">5 minutes ago</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon" style="background: var(--success-light); color: var(--success);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <p class="notification-text">Trip #TRP-001 completed successfully</p>
+                    <span class="notification-time">15 minutes ago</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon" style="background: var(--danger-light); color: var(--danger);">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <p class="notification-text">Driver license expiring in 30 days</p>
+                    <span class="notification-time">1 hour ago</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon" style="background: var(--primary-blue-lighter); color: var(--primary-blue);">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <p class="notification-text">New vehicle added to fleet</p>
+                    <span class="notification-time">2 hours ago</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vehicle Status Pie Chart
+            const vehicleStatusCtx = document.getElementById('vehicleStatusChart').getContext('2d');
+            new Chart(vehicleStatusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Available', 'On Trip', 'In Maintenance', 'Retired'],
+                    datasets: [{
+                        data: [42, 85, 8, 3],
+                        backgroundColor: ['#10B981', '#3B82F6', '#F59E0B', '#9CA3AF'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+            
+            // Monthly Trip Overview Bar Chart
+            const tripOverviewCtx = document.getElementById('tripOverviewChart').getContext('2d');
+            new Chart(tripOverviewCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [
+                        {
+                            label: 'Completed',
+                            data: [120, 135, 145, 160, 175, 190],
+                            backgroundColor: '#10B981',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Cancelled',
+                            data: [15, 12, 18, 10, 8, 12],
+                            backgroundColor: '#EF4444',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#E5E7EB'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

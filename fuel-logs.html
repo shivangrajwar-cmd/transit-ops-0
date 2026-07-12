@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Logs - TransitOps</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="logo-text">TransitOps</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vehicles.html" class="nav-link">
+                                <i class="fas fa-truck"></i>
+                                <span>Vehicles</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="drivers.html" class="nav-link">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Drivers</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="trips.html" class="nav-link">
+                                <i class="fas fa-route"></i>
+                                <span>Trips</span>
+                                <span class="badge">12</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <i class="fas fa-tools"></i>
+                                <span>Maintenance</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fuel-logs.html" class="nav-link active">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Fuel Logs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="expenses.html" class="nav-link">
+                                <i class="fas fa-receipt"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Davis</div>
+                        <div class="user-role">Fleet Manager</div>
+                    </div>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search fuel logs...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-action" data-toggle="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-action" onclick="ThemeManager.toggle()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="header-user">
+                        <div class="avatar">JD</div>
+                        <span class="user-name">John Davis</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Fuel Logs</h1>
+                        <p class="page-subtitle">Track fuel consumption and costs</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                        <button class="btn btn-primary" data-modal="addFuelLogModal">
+                            <i class="fas fa-plus"></i>
+                            Add Fuel Log
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards -->
+                <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: var(--spacing-xl);">
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon blue">
+                                <i class="fas fa-gas-pump"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">$24,580</div>
+                        <div class="kpi-card-label">Total Fuel Cost (Month)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon green">
+                                <i class="fas fa-oil-can"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">8,450 gal</div>
+                        <div class="kpi-card-label">Total Fuel Consumed</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon orange">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">6.8 MPG</div>
+                        <div class="kpi-card-label">Average Fuel Efficiency</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-header">
+                            <div class="kpi-card-icon red">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-card-value">$2.91</div>
+                        <div class="kpi-card-label">Avg. Price/Gallon</div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="charts-grid" style="margin-bottom: var(--spacing-xl);">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Monthly Fuel Cost</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="fuelCostChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Fuel Consumption by Vehicle</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="fuelConsumptionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fuel Logs Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Fuel Logs</h3>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Vehicle</th>
+                                        <th>Driver</th>
+                                        <th>Fuel Quantity</th>
+                                        <th>Price/Gallon</th>
+                                        <th>Total Cost</th>
+                                        <th>Mileage</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jan 14, 2026</td>
+                                        <td><strong>TRK-001</strong></td>
+                                        <td>Michael Johnson</td>
+                                        <td>125 gal</td>
+                                        <td>$2.89</td>
+                                        <td><strong>$361.25</strong></td>
+                                        <td>6.5 MPG</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 13, 2026</td>
+                                        <td><strong>TRK-002</strong></td>
+                                        <td>Sarah Williams</td>
+                                        <td>150 gal</td>
+                                        <td>$2.92</td>
+                                        <td><strong>$438.00</strong></td>
+                                        <td>7.1 MPG</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 12, 2026</td>
+                                        <td><strong>VAN-001</strong></td>
+                                        <td>Robert Brown</td>
+                                        <td>45 gal</td>
+                                        <td>$2.95</td>
+                                        <td><strong>$132.75</strong></td>
+                                        <td>18.2 MPG</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 11, 2026</td>
+                                        <td><strong>TRK-005</strong></td>
+                                        <td>Emily Chen</td>
+                                        <td>110 gal</td>
+                                        <td>$2.88</td>
+                                        <td><strong>$316.80</strong></td>
+                                        <td>6.9 MPG</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="pagination">
+                            <span class="pagination-info">Showing 1-4 of 234 records</span>
+                            <div class="pagination-buttons">
+                                <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+                                <button class="pagination-btn active">1</button>
+                                <button class="pagination-btn">2</button>
+                                <button class="pagination-btn">3</button>
+                                <button class="pagination-btn">...</button>
+                                <button class="pagination-btn">59</button>
+                                <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Fuel Log Modal -->
+    <div class="modal" id="addFuelLogModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000;">
+        <div class="modal-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+        <div class="modal-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--white); border-radius: var(--radius-xl); width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto;">
+            <div class="card-header" style="border-bottom: 1px solid var(--gray-200); padding: var(--spacing-lg);">
+                <h3 class="card-title">Add Fuel Log</h3>
+                <button class="btn btn-sm btn-icon btn-outline" data-close-modal><i class="fas fa-times"></i></button>
+            </div>
+            <div class="card-body" style="padding: var(--spacing-lg);">
+                <form id="addFuelLogForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Vehicle *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Vehicle</option>
+                                <option value="1">TRK-001 - Freightliner M2</option>
+                                <option value="2">TRK-002 - Kenworth T680</option>
+                                <option value="3">TRK-003 - Peterbilt 579</option>
+                                <option value="4">VAN-001 - Mercedes Sprinter</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Driver *</label>
+                            <select class="form-select" required>
+                                <option value="">Select Driver</option>
+                                <option value="1">Michael Johnson</option>
+                                <option value="2">Sarah Williams</option>
+                                <option value="3">Robert Brown</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fuel Quantity (gallons) *</label>
+                            <input type="number" class="form-control" placeholder="e.g., 125" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price per Gallon ($) *</label>
+                            <input type="number" step="0.01" class="form-control" placeholder="e.g., 2.89" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Total Cost ($)</label>
+                            <input type="number" step="0.01" class="form-control" placeholder="Auto-calculated" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Fuel Date *</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Odometer Reading</label>
+                        <input type="number" class="form-control" placeholder="e.g., 45230">
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer" style="border-top: 1px solid var(--gray-200); padding: var(--spacing-lg); display: flex; justify-content: flex-end; gap: var(--spacing-md);">
+                <button class="btn btn-secondary" data-close-modal>Cancel</button>
+                <button class="btn btn-primary" type="submit" form="addFuelLogForm">Save Log</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fuel Cost Chart
+            const fuelCostCtx = document.getElementById('fuelCostChart').getContext('2d');
+            new Chart(fuelCostCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Fuel Cost ($)',
+                        data: [22400, 24580, 21800, 23200, 25100, 24580],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: false, grid: { color: '#E5E7EB' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+            
+            // Fuel Consumption Chart
+            const consumptionCtx = document.getElementById('fuelConsumptionChart').getContext('2d');
+            new Chart(consumptionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['TRK-001', 'TRK-002', 'TRK-003', 'VAN-001', 'VAN-002'],
+                    datasets: [{
+                        label: 'Gallons',
+                        data: [1850, 2100, 1650, 680, 720],
+                        backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#E5E7EB' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+        
+        document.querySelectorAll('[data-modal]').forEach(btn => {
+            btn.addEventListener('click', () => document.getElementById(btn.dataset.modal).style.display = 'block');
+        });
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+            btn.addEventListener('click', () => btn.closest('.modal').style.display = 'none');
+        });
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', () => overlay.closest('.modal').style.display = 'none');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - TransitOps</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span class="logo-text">TransitOps</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Menu</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="vehicles.html" class="nav-link">
+                                <i class="fas fa-truck"></i>
+                                <span>Vehicles</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="drivers.html" class="nav-link">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Drivers</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="trips.html" class="nav-link">
+                                <i class="fas fa-route"></i>
+                                <span>Trips</span>
+                                <span class="badge">12</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <i class="fas fa-tools"></i>
+                                <span>Maintenance</span>
+                                <span class="badge">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fuel-logs.html" class="nav-link">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Fuel Logs</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="expenses.html" class="nav-link">
+                                <i class="fas fa-receipt"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link active">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Davis</div>
+                        <div class="user-role">Fleet Manager</div>
+                    </div>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search settings...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-action" data-toggle="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <button class="header-action" onclick="ThemeManager.toggle()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="header-user">
+                        <div class="avatar">JD</div>
+                        <span class="user-name">John Davis</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Settings</h1>
+                        <p class="page-subtitle">Manage your account and preferences</p>
+                    </div>
+                </div>
+                
+                <div class="settings-layout">
+                    <!-- Settings Navigation -->
+                    <nav class="settings-nav">
+                        <div class="settings-nav-item active" data-settings-tab="profile">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </div>
+                        <div class="settings-nav-item" data-settings-tab="appearance">
+                            <i class="fas fa-palette"></i>
+                            <span>Appearance</span>
+                        </div>
+                        <div class="settings-nav-item" data-settings-tab="security">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Security</span>
+                        </div>
+                        <div class="settings-nav-item" data-settings-tab="notifications-settings">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <div class="settings-nav-item" data-settings-tab="billing">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Billing</span>
+                        </div>
+                        <div class="settings-nav-item" style="color: var(--danger);" onclick="if(confirm('Are you sure you want to logout?')) window.location.href='index.html'">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </nav>
+                    
+                    <!-- Settings Content -->
+                    <div class="settings-content">
+                        <!-- Profile Section -->
+                        <div class="settings-section active" id="profile-section">
+                            <h3 class="settings-section-title">Profile Information</h3>
+                            
+                            <div style="display: flex; align-items: center; gap: var(--spacing-xl); margin-bottom: var(--spacing-xl);">
+                                <div style="width: 100px; height: 100px; border-radius: var(--radius-full); background: var(--primary-blue); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: var(--font-size-3xl); font-weight: 700;">JD</div>
+                                <div>
+                                    <h4 style="font-size: var(--font-size-xl); font-weight: 600; color: var(--gray-900);">John Davis</h4>
+                                    <p style="color: var(--gray-500);">Fleet Manager</p>
+                                    <button class="btn btn-sm btn-outline" style="margin-top: var(--spacing-sm);">Change Avatar</button>
+                                </div>
+                            </div>
+                            
+                            <form>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" class="form-control" value="John">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" class="form-control" value="Davis">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" class="form-control" value="john.davis@transitops.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" class="form-control" value="(555) 123-4567">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="form-control" value="Fleet Manager">
+                                </div>
+                                <div class="form-group">
+                                    <label>Timezone</label>
+                                    <select class="form-select">
+                                        <option>Eastern Time (ET)</option>
+                                        <option>Central Time (CT)</option>
+                                        <option>Mountain Time (MT)</option>
+                                        <option>Pacific Time (PT)</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-primary" style="width: auto;">Save Changes</button>
+                            </form>
+                        </div>
+                        
+                        <!-- Appearance Section -->
+                        <div class="settings-section" id="appearance-section" style="display: none;">
+                            <h3 class="settings-section-title">Appearance Settings</h3>
+                            
+                            <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg); margin-bottom: var(--spacing-lg);">
+                                <div>
+                                    <h4 style="font-weight: 600; color: var(--gray-900); margin-bottom: var(--spacing-xs);">Dark Mode</h4>
+                                    <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Switch between light and dark themes</p>
+                                </div>
+                                <div class="toggle-switch" id="darkModeToggle" onclick="ThemeManager.toggle(); this.classList.toggle('active');"></div>
+                            </div>
+                            
+                            <div style="margin-bottom: var(--spacing-lg);">
+                                <h4 style="font-weight: 600; color: var(--gray-900); margin-bottom: var(--spacing-md);">Accent Color</h4>
+                                <div style="display: flex; gap: var(--spacing-md);">
+                                    <div style="width: 40px; height: 40px; border-radius: var(--radius-full); background: #3B82F6; cursor: pointer; border: 3px solid var(--gray-300);"></div>
+                                    <div style="width: 40px; height: 40px; border-radius: var(--radius-full); background: #10B981; cursor: pointer;"></div>
+                                    <div style="width: 40px; height: 40px; border-radius: var(--radius-full); background: #F59E0B; cursor: pointer;"></div>
+                                    <div style="width: 40px; height: 40px; border-radius: var(--radius-full); background: #EF4444; cursor: pointer;"></div>
+                                    <div style="width: 40px; height: 40px; border-radius: var(--radius-full); background: #8B5CF6; cursor: pointer;"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 style="font-weight: 600; color: var(--gray-900); margin-bottom: var(--spacing-md);">Sidebar</h4>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Collapsed Sidebar</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Show sidebar icons only</p>
+                                    </div>
+                                    <div class="toggle-switch"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Security Section -->
+                        <div class="settings-section" id="security-section" style="display: none;">
+                            <h3 class="settings-section-title">Security Settings</h3>
+                            
+                            <div style="margin-bottom: var(--spacing-xl);">
+                                <h4 style="font-weight: 600; color: var(--gray-900); margin-bottom: var(--spacing-md);">Change Password</h4>
+                                <form>
+                                    <div class="form-group">
+                                        <label>Current Password</label>
+                                        <input type="password" class="form-control" placeholder="Enter current password">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>New Password</label>
+                                            <input type="password" class="form-control" placeholder="Enter new password">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Confirm New Password</label>
+                                            <input type="password" class="form-control" placeholder="Confirm new password">
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" style="width: auto;">Update Password</button>
+                                </form>
+                            </div>
+                            
+                            <div style="border-top: 1px solid var(--gray-200); padding-top: var(--spacing-xl);">
+                                <h4 style="font-weight: 600; color: var(--gray-900); margin-bottom: var(--spacing-md);">Two-Factor Authentication</h4>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Enable 2FA</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Add an extra layer of security to your account</p>
+                                    </div>
+                                    <button class="btn btn-sm btn-primary" style="width: auto;">Enable</button>
+                                </div>
+                            </div>
+                            
+                            <div style="border-top: 1px solid var(--gray-200); padding-top: var(--spacing-xl); margin-top: var(--spacing-xl);">
+                                <h4 style="font-weight: 600; color: var(--danger); margin-bottom: var(--spacing-md);">Danger Zone</h4>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--danger-light); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Delete Account</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Permanently delete your account and all data</p>
+                                    </div>
+                                    <button class="btn btn-sm btn-danger" style="width: auto;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications Section -->
+                        <div class="settings-section" id="notifications-settings-section" style="display: none;">
+                            <h3 class="settings-section-title">Notification Preferences</h3>
+                            
+                            <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Email Notifications</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Receive notifications via email</p>
+                                    </div>
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Maintenance Alerts</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Get notified about upcoming maintenance</p>
+                                    </div>
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Trip Updates</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Receive real-time trip status updates</p>
+                                    </div>
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Budget Alerts</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Alert when expenses exceed budget</p>
+                                    </div>
+                                    <div class="toggle-switch"></div>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Driver License Expiry</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Reminders for expiring licenses</p>
+                                    </div>
+                                    <div class="toggle-switch active"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Billing Section -->
+                        <div class="settings-section" id="billing-section" style="display: none;">
+                            <h3 class="settings-section-title">Billing & Subscription</h3>
+                            
+                            <div style="padding: var(--spacing-xl); background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%); border-radius: var(--radius-xl); color: var(--white); margin-bottom: var(--spacing-xl);">
+                                <h4 style="font-size: var(--font-size-xl); margin-bottom: var(--spacing-sm);">Enterprise Plan</h4>
+                                <p style="opacity: 0.9; margin-bottom: var(--spacing-lg);">Unlimited vehicles, drivers, and trips</p>
+                                <div style="display: flex; align-items: baseline; gap: var(--spacing-sm);">
+                                    <span style="font-size: var(--font-size-3xl); font-weight: 700;">$299</span>
+                                    <span style="opacity: 0.8;">/month</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Payment Method</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">Visa ending in 4242</p>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline" style="width: auto;">Update</button>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-lg);">
+                                    <div>
+                                        <h4 style="font-weight: 500; color: var(--gray-700);">Billing History</h4>
+                                        <p style="font-size: var(--font-size-sm); color: var(--gray-500);">View past invoices</p>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline" style="width: auto;">View</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script>
+        // Settings Tab Switching
+        document.querySelectorAll('.settings-nav-item[data-settings-tab]').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                document.querySelectorAll('.settings-section').forEach(s => s.style.display = 'none');
+                document.getElementById(item.dataset.settingsTab + '-section').style.display = 'block';
+            });
+        });
+        
+        // Toggle switches
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('click', () => toggle.classList.toggle('active'));
+        });
+    </script>
+</body>
+</html>
