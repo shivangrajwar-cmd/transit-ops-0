@@ -172,7 +172,7 @@
                         <div class="report-header">
                             <h3 class="card-title">Fuel Efficiency Report</h3>
                             <div class="report-actions">
-                                <button class="btn btn-sm btn-outline" data-export="csv" data-table="fuelTable">
+                                <button class="btn btn-sm btn-outline" data-backend-export="fuel-logs">
                                     <i class="fas fa-file-csv"></i>
                                     Export CSV
                                 </button>
@@ -271,8 +271,7 @@
                         <div class="report-header">
                             <h3 class="card-title">Fleet Utilization Report</h3>
                             <div class="report-actions">
-                                <button class="btn btn-sm btn-outline"><i class="fas fa-file-csv"></i> Export CSV</button>
-                                <button class="btn btn-sm btn-outline"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                <button class="btn btn-sm btn-outline" data-backend-export="vehicles"><i class="fas fa-file-csv"></i> Export CSV</button>
                             </div>
                         </div>
                         
@@ -307,8 +306,7 @@
                         <div class="report-header">
                             <h3 class="card-title">Vehicle ROI Analysis</h3>
                             <div class="report-actions">
-                                <button class="btn btn-sm btn-outline"><i class="fas fa-file-csv"></i> Export CSV</button>
-                                <button class="btn btn-sm btn-outline"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                <button class="btn btn-sm btn-outline" data-backend-export="trips"><i class="fas fa-file-csv"></i> Export CSV</button>
                             </div>
                         </div>
                         
@@ -365,8 +363,7 @@
                         <div class="report-header">
                             <h3 class="card-title">Operational Cost Analysis</h3>
                             <div class="report-actions">
-                                <button class="btn btn-sm btn-outline"><i class="fas fa-file-csv"></i> Export CSV</button>
-                                <button class="btn btn-sm btn-outline"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                <button class="btn btn-sm btn-outline" data-backend-export="expenses"><i class="fas fa-file-csv"></i> Export CSV</button>
                             </div>
                         </div>
                         
@@ -398,6 +395,7 @@
         </main>
     </div>
     
+    <script src="js/api.js"></script>
     <script src="js/app.js"></script>
     <script>
         // Tab Switching
@@ -414,69 +412,218 @@
                 document.getElementById(btn.dataset.tab + '-tab').style.display = 'block';
             });
         });
-        
-        // Initialize Charts
-        document.addEventListener('DOMContentLoaded', function() {
-            // Fuel Efficiency Chart
+
+        // Chart instances stored globally so we can destroy/recreate
+        let fuelChart, utilizationChart, roiChart, opChart;
+
+        // Initialize Charts and Load Data
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadAllReports();
+        });
+
+        async function loadAllReports() {
+            try {
+                const [fuelStatsRes, expenseStatsRes, dashStatsRes] = await Promise.all([
+                    ApiService.get('/fuel/stats'),
+                    ApiService.get('/expenses/stats'),
+                    ApiService.get('/dashboard/stats')
+                ]);
+
+                const fuelStats    = fuelStatsRes.data;
+                const expenseStats = expenseStatsRes.data;
+                const dashStats    = dashStatsRes.data;
+
+                renderFuelTab(fuelStats);
+                renderUtilizationTab(dashStats);
+                renderROITab(dashStats, expenseStats);
+                renderOperationalTab(expenseStats);
+
+            } catch (error) {
+                console.error('Failed to load report data:', error);
+                ToastManager.show('Failed to load report data. Showing sample data.', 'warning');
+                renderFallbackCharts();
+            }
+        }
+
+        // ── Fuel Efficiency Tab ──────────────────────────────────────────
+        function renderFuelTab(fuelStats) {
+            const trend = fuelStats.monthlyTrend || [];
+            const labels = trend.map(m => m._id);  // e.g. "2026-01"
+            const costData = trend.map(m => m.totalCost);
+            const qtyData = trend.map(m => m.totalQuantity);
+
+            // Format labels as "Jan 26" etc.
+            const formattedLabels = labels.map(l => {
+                const [y, mo] = l.split('-');
+                return new Date(+y, +mo - 1, 1).toLocaleString('default', { month: 'short', year: '2-digit' });
+            });
+
             const fuelCtx = document.getElementById('fuelEfficiencyChart').getContext('2d');
-            new Chart(fuelCtx, {
+            if (fuelChart) fuelChart.destroy();
+            fuelChart = new Chart(fuelCtx, {
                 type: 'line',
                 data: {
-                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    labels: formattedLabels.length ? formattedLabels : ['No data'],
                     datasets: [
-                        { label: 'TRK-001', data: [6.5, 6.7, 6.8, 6.7], borderColor: '#3B82F6', tension: 0.3 },
-                        { label: 'TRK-002', data: [7.0, 7.1, 7.3, 7.2], borderColor: '#10B981', tension: 0.3 },
-                        { label: 'TRK-003', data: [5.2, 5.3, 5.5, 5.4], borderColor: '#F59E0B', tension: 0.3 }
-                    ]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-            });
-            
-            // Utilization Chart
-            const utilCtx = document.getElementById('utilizationChart').getContext('2d');
-            new Chart(utilCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['On Trip', 'Available', 'In Maintenance', 'Retired'],
-                    datasets: [{ data: [85, 42, 8, 3], backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#9CA3AF'] }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '60%' }
-            });
-            
-            // ROI Chart
-            const roiCtx = document.getElementById('roiChart').getContext('2d');
-            new Chart(roiCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['TRK-001', 'TRK-002', 'TRK-003', 'VAN-001', 'VAN-002'],
-                    datasets: [
-                        { label: 'Revenue', data: [185000, 245000, 165000, 78000, 72000], backgroundColor: '#10B981', borderRadius: 4 },
-                        { label: 'Costs', data: [42000, 58000, 48000, 18500, 17000], backgroundColor: '#EF4444', borderRadius: 4 }
-                    ]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-            });
-            
-            // Operational Cost Chart
-            const opCtx = document.getElementById('operationalCostChart').getContext('2d');
-            new Chart(opCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                    datasets: [
-                        { label: 'Fuel', data: [22400, 24580, 21800, 23200, 25100, 24580], backgroundColor: '#3B82F6', borderRadius: 4 },
-                        { label: 'Maintenance', data: [32000, 38500, 28000, 35000, 42000, 38500], backgroundColor: '#F59E0B', borderRadius: 4 },
-                        { label: 'Insurance', data: [18200, 18200, 18200, 18200, 18200, 18200], backgroundColor: '#10B981', borderRadius: 4 },
-                        { label: 'Other', data: [45000, 48000, 42000, 52000, 55000, 61000], backgroundColor: '#6B7280', borderRadius: 4 }
+                        {
+                            label: 'Fuel Cost ($)',
+                            data: costData,
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59,130,246,0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Quantity (gal)',
+                            data: qtyData,
+                            borderColor: '#10B981',
+                            backgroundColor: 'rgba(16,185,129,0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        }
                     ]
                 },
                 options: {
-                    responsive: true, maintainAspectRatio: false,
+                    responsive: true,
+                    maintainAspectRatio: false,
                     plugins: { legend: { position: 'bottom' } },
-                    scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#E5E7EB' } } }
+                    scales: {
+                        y:  { type: 'linear', position: 'left',  grid: { color: '#E5E7EB' }, title: { display: true, text: 'Cost ($)' } },
+                        y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Gallons' } },
+                        x:  { grid: { display: false } }
+                    }
                 }
             });
-        });
+
+            // Update KPIs
+            const totalCost = fuelStats.totalCost || 0;
+            const totalQty  = fuelStats.totalQuantity || 0;
+            document.querySelectorAll('#fuel-tab .kpi-card-value')[0].textContent = Utils.formatCurrency(totalCost);
+            document.querySelectorAll('#fuel-tab .kpi-card-label')[0].textContent = 'Total Fuel Cost';
+            document.querySelectorAll('#fuel-tab .kpi-card-value')[1].textContent = Utils.formatNumber(Math.round(totalQty)) + ' gal';
+            document.querySelectorAll('#fuel-tab .kpi-card-label')[1].textContent = 'Total Quantity';
+        }
+
+        // ── Fleet Utilization Tab ────────────────────────────────────────
+        function renderUtilizationTab(dashStats) {
+            const ts = dashStats.tripsByStatus || {};
+            const dispatched = ts.dispatched || 0;
+            const completed  = ts.completed  || 0;
+            const cancelled  = ts.cancelled  || 0;
+            const draft      = ts.draft      || 0;
+
+            const utilCtx = document.getElementById('utilizationChart').getContext('2d');
+            if (utilizationChart) utilizationChart.destroy();
+            utilizationChart = new Chart(utilCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Active / On Trip', 'Completed', 'Cancelled', 'Draft/Pending'],
+                    datasets: [{ data: [dispatched, completed, cancelled, draft], backgroundColor: ['#3B82F6', '#10B981', '#EF4444', '#9CA3AF'], borderWidth: 0 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '60%'
+                }
+            });
+
+            // Update KPIs
+            const cards = document.querySelectorAll('#utilization-tab .kpi-card-value');
+            if (cards.length >= 4) {
+                cards[0].textContent = dashStats.totalVehicles   || '-';
+                cards[1].textContent = dashStats.activeVehicles  || '-';
+                cards[2].textContent = dashStats.inProgressTrips || '-';
+                cards[3].textContent = dashStats.pendingMaintenances || '-';
+            }
+        }
+
+        // ── Vehicle ROI Tab ──────────────────────────────────────────────
+        function renderROITab(dashStats, expenseStats) {
+            const vUtil = (dashStats.vehicleUtilization || []).slice(0, 5);
+            const labels = vUtil.map(v => v.regNumber || v.name || 'N/A');
+            const tripCounts = vUtil.map(v => v.tripCount || 0);
+
+            const roiCtx = document.getElementById('roiChart').getContext('2d');
+            if (roiChart) roiChart.destroy();
+            roiChart = new Chart(roiCtx, {
+                type: 'bar',
+                data: {
+                    labels: labels.length ? labels : ['No data'],
+                    datasets: [{
+                        label: 'Trips Completed',
+                        data: tripCounts,
+                        backgroundColor: ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#E5E7EB' } }, x: { grid: { display: false } } }
+                }
+            });
+        }
+
+        // ── Operational Cost Tab ─────────────────────────────────────────
+        function renderOperationalTab(expenseStats) {
+            const trend = expenseStats.monthlyTrend || [];
+            const labels = trend.map(m => {
+                const [y, mo] = m._id.split('-');
+                return new Date(+y, +mo - 1, 1).toLocaleString('default', { month: 'short', year: '2-digit' });
+            });
+            const totals = trend.map(m => m.total || 0);
+
+            // Build per-type datasets from byType
+            const byType = expenseStats.byType || [];
+            const typeColors = { fuel: '#3B82F6', maintenance: '#F59E0B', insurance: '#10B981', tolls: '#EF4444', parking: '#6B7280', other: '#8B5CF6', tires: '#EC4899', cleaning: '#14B8A6', registration: '#F97316' };
+
+            const opCtx = document.getElementById('operationalCostChart').getContext('2d');
+            if (opChart) opChart.destroy();
+            opChart = new Chart(opCtx, {
+                type: 'bar',
+                data: {
+                    labels: labels.length ? labels : ['No data'],
+                    datasets: [{
+                        label: 'Total Expenses ($)',
+                        data: totals,
+                        backgroundColor: '#3B82F6',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { x: { grid: { display: false } }, y: { grid: { color: '#E5E7EB' } } }
+                }
+            });
+
+            // Update KPIs if available
+            const grandTotal = byType.reduce((sum, t) => sum + (t.total || 0), 0);
+            const cards = document.querySelectorAll('#operational-tab .kpi-card-value');
+            if (cards.length >= 1) {
+                cards[0].textContent = Utils.formatCurrency(grandTotal);
+            }
+        }
+
+        // ── Fallback (no backend data) ───────────────────────────────────
+        function renderFallbackCharts() {
+            const fuelCtx = document.getElementById('fuelEfficiencyChart').getContext('2d');
+            new Chart(fuelCtx, { type: 'line', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Fuel Cost ($)', data: [22400,24580,21800,23200,25100,24580], borderColor: '#3B82F6', tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false } });
+
+            const utilCtx = document.getElementById('utilizationChart').getContext('2d');
+            new Chart(utilCtx, { type: 'doughnut', data: { labels: ['On Trip','Available','In Maintenance','Draft'], datasets: [{ data: [85,42,8,3], backgroundColor: ['#3B82F6','#10B981','#F59E0B','#9CA3AF'] }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '60%' } });
+
+            const roiCtx = document.getElementById('roiChart').getContext('2d');
+            new Chart(roiCtx, { type: 'bar', data: { labels: ['TRK-001','TRK-002','TRK-003','VAN-001','VAN-002'], datasets: [{ label: 'Trips', data: [25,32,18,12,10], backgroundColor: ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6'], borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false } });
+
+            const opCtx = document.getElementById('operationalCostChart').getContext('2d');
+            new Chart(opCtx, { type: 'bar', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Total ($)', data: [80000,92000,78000,95000,105000,98000], backgroundColor: '#3B82F6', borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false } });
+        }
         
         // Export handlers
         document.querySelectorAll('[data-export]').forEach(btn => {
@@ -493,6 +640,27 @@
                     a.click();
                 } else {
                     alert('PDF export would use jsPDF library in production');
+                }
+            });
+        });
+        
+        // CSV Export from backend
+        document.querySelectorAll('[data-backend-export]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const type = btn.dataset.backendExport;
+                try {
+                    const token = localStorage.getItem('transitops_token');
+                    const res = await fetch(`http://localhost:5000/api/v1/export/${type}`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    const blob = await res.blob();
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = `${type}-export.csv`;
+                    a.click();
+                    ToastManager.show('Export downloaded!', 'success');
+                } catch (e) {
+                    ToastManager.show('Export failed', 'error');
                 }
             });
         });

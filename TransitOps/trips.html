@@ -230,87 +230,8 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>#TRP-001</strong></td>
-                                        <td>New York, NY</td>
-                                        <td>Boston, MA</td>
-                                        <td>Truck #101</td>
-                                        <td>Michael Johnson</td>
-                                        <td>15,000 lbs</td>
-                                        <td>215 mi</td>
-                                        <td><span class="badge badge-success"><span class="badge-dot"></span> Completed</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>#TRP-002</strong></td>
-                                        <td>Chicago, IL</td>
-                                        <td>Detroit, MI</td>
-                                        <td>Truck #105</td>
-                                        <td>Sarah Williams</td>
-                                        <td>22,500 lbs</td>
-                                        <td>282 mi</td>
-                                        <td><span class="badge badge-info"><span class="badge-dot"></span> Dispatched</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>#TRP-003</strong></td>
-                                        <td>Los Angeles, CA</td>
-                                        <td>San Francisco, CA</td>
-                                        <td>Truck #108</td>
-                                        <td>Robert Brown</td>
-                                        <td>18,000 lbs</td>
-                                        <td>382 mi</td>
-                                        <td><span class="badge badge-info"><span class="badge-dot"></span> Dispatched</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>#TRP-004</strong></td>
-                                        <td>Houston, TX</td>
-                                        <td>Dallas, TX</td>
-                                        <td>Truck #112</td>
-                                        <td>James Davis</td>
-                                        <td>12,000 lbs</td>
-                                        <td>239 mi</td>
-                                        <td><span class="badge badge-warning"><span class="badge-dot"></span> Draft</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>#TRP-005</strong></td>
-                                        <td>Seattle, WA</td>
-                                        <td>Portland, OR</td>
-                                        <td>Truck #115</td>
-                                        <td>Emily Chen</td>
-                                        <td>9,500 lbs</td>
-                                        <td>174 mi</td>
-                                        <td><span class="badge badge-danger"><span class="badge-dot"></span> Cancelled</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                <tbody id="tripsTableBody">
+                                    <tr><td colspan="9" style="text-align: center;">Loading trips...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -347,50 +268,36 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Source Location *</label>
-                            <input type="text" class="form-control" placeholder="e.g., New York, NY" required>
+                            <input type="text" id="trip-source" class="form-control" placeholder="e.g., New York, NY" required>
                         </div>
                         <div class="form-group">
                             <label>Destination Location *</label>
-                            <input type="text" class="form-control" placeholder="e.g., Boston, MA" required>
+                            <input type="text" id="trip-dest" class="form-control" placeholder="e.g., Boston, MA" required>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Vehicle *</label>
-                            <select class="form-select" required>
-                                <option value="">Select Vehicle</option>
-                                <option value="1">TRK-001 - Freightliner M2 (Available)</option>
-                                <option value="2">TRK-002 - Kenworth T680 (On Trip)</option>
-                                <option value="3">TRK-003 - Peterbilt 579 (In Maintenance)</option>
-                                <option value="4">VAN-001 - Mercedes Sprinter (Available)</option>
+                            <select id="trip-vehicle" class="form-select" required>
+                                <option value="">Loading vehicles...</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label>Driver *</label>
-                            <select class="form-select" required>
-                                <option value="">Select Driver</option>
-                                <option value="1">Michael Johnson (Available)</option>
-                                <option value="2">Sarah Williams (On Trip)</option>
-                                <option value="3">Robert Brown (Off Duty)</option>
+                            <select id="trip-driver" class="form-select" required>
+                                <option value="">Loading drivers...</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Cargo Weight (lbs) *</label>
-                            <input type="number" class="form-control" placeholder="e.g., 15000" required>
+                            <input type="number" id="trip-weight" class="form-control" placeholder="e.g., 15000" required>
                         </div>
                         <div class="form-group">
                             <label>Estimated Distance (miles) *</label>
-                            <input type="number" class="form-control" placeholder="e.g., 215" required>
+                            <input type="number" id="trip-distance" class="form-control" placeholder="e.g., 215" required>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Trip Status</label>
-                        <select class="form-select">
-                            <option value="draft">Draft</option>
-                            <option value="dispatched">Dispatched</option>
-                        </select>
                     </div>
                     
                     <!-- Status Timeline -->
@@ -423,12 +330,12 @@
                 </form>
             </div>
             <div class="card-footer" style="border-top: 1px solid var(--gray-200); padding: var(--spacing-lg); display: flex; justify-content: flex-end; gap: var(--spacing-md);">
-                <button class="btn btn-secondary" data-close-modal>Cancel</button>
-                <button class="btn btn-warning">
+                <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+                <button class="btn btn-warning" type="button" onclick="submitTrip('draft')">
                     <i class="fas fa-save"></i>
                     Save Draft
                 </button>
-                <button class="btn btn-primary">
+                <button class="btn btn-primary" type="button" onclick="submitTrip('dispatch')">
                     <i class="fas fa-paper-plane"></i>
                     Dispatch
                 </button>
@@ -436,8 +343,155 @@
         </div>
     </div>
     
+    <script src="js/api.js"></script>
     <script src="js/app.js"></script>
     <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadTrips();
+            await populateDropdowns();
+        });
+
+        async function loadTrips() {
+            try {
+                const response = await ApiService.get('/trips');
+                const trips = response.data.results || response.data;
+                const tbody = document.getElementById('tripsTableBody');
+                
+                if (!trips || trips.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">No trips found</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = '';
+                trips.forEach(t => {
+                    let badgeClass = 'badge-secondary';
+                    if (t.status === 'completed') badgeClass = 'badge-success';
+                    else if (t.status === 'dispatched') badgeClass = 'badge-info';
+                    else if (t.status === 'draft') badgeClass = 'badge-warning';
+                    else if (t.status === 'cancelled') badgeClass = 'badge-danger';
+
+                    const vehicleName = t.vehicle ? (t.vehicle.registrationNumber || t.vehicle.name || 'Unknown') : 'N/A';
+                    const driverName = t.driver ? (t.driver.firstName + ' ' + t.driver.lastName) : 'N/A';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>#${t.tripNumber || t._id.substring(0, 8).toUpperCase()}</strong></td>
+                        <td>${t.source}</td>
+                        <td>${t.destination}</td>
+                        <td>${vehicleName}</td>
+                        <td>${driverName}</td>
+                        <td>${Utils.formatNumber(t.cargoWeight)} lbs</td>
+                        <td>${t.distance ? Utils.formatNumber(t.distance) + ' mi' : 'N/A'}</td>
+                        <td><span class="badge ${badgeClass}"><span class="badge-dot"></span> <span style="text-transform: capitalize;">${t.status}</span></span></td>
+                        <td>
+                            <div class="table-actions">
+                                ${t.status === 'draft' ? `<button class="btn btn-sm btn-icon btn-outline" title="Dispatch" onclick="dispatchTrip('${t._id}')"><i class="fas fa-paper-plane"></i></button>` : ''}
+                                ${t.status === 'dispatched' ? `<button class="btn btn-sm btn-icon btn-outline" title="Complete" onclick="completeTrip('${t._id}')" style="color: var(--success);"><i class="fas fa-check"></i></button>` : ''}
+                                ${t.status === 'draft' || t.status === 'dispatched' ? `<button class="btn btn-sm btn-icon btn-outline" title="Cancel" onclick="cancelTrip('${t._id}')" style="color: var(--danger);"><i class="fas fa-times"></i></button>` : ''}
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Error loading trips:', error);
+                ToastManager.show('Failed to load trips', 'error');
+            }
+        }
+
+        async function populateDropdowns() {
+            try {
+                const [vehiclesRes, driversRes] = await Promise.all([
+                    ApiService.get('/vehicles'),
+                    ApiService.get('/drivers')
+                ]);
+                
+                const vehicles = vehiclesRes.data.results || vehiclesRes.data;
+                const vSelect = document.getElementById('trip-vehicle');
+                vSelect.innerHTML = '<option value="">Select Vehicle</option>';
+                vehicles.filter(v => v.status === 'available').forEach(v => {
+                    vSelect.innerHTML += `<option value="${v._id}">${v.registrationNumber} - ${v.name}</option>`;
+                });
+
+                const drivers = driversRes.data.results || driversRes.data;
+                const dSelect = document.getElementById('trip-driver');
+                dSelect.innerHTML = '<option value="">Select Driver</option>';
+                drivers.filter(d => d.status === 'active').forEach(d => {
+                    dSelect.innerHTML += `<option value="${d._id}">${d.firstName} ${d.lastName}</option>`;
+                });
+            } catch (error) {
+                console.error('Error loading dropdown data:', error);
+            }
+        }
+
+        async function submitTrip(action) {
+            const form = document.getElementById('createTripForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const payload = {
+                source: document.getElementById('trip-source').value,
+                destination: document.getElementById('trip-dest').value,
+                vehicle: document.getElementById('trip-vehicle').value,
+                driver: document.getElementById('trip-driver').value,
+                cargoWeight: Number(document.getElementById('trip-weight').value),
+                distance: Number(document.getElementById('trip-distance').value)
+            };
+
+            try {
+                const res = await ApiService.post('/trips', payload);
+                const newTrip = res.data.trip || res.data;
+                
+                if (action === 'dispatch') {
+                    await ApiService.put(`/trips/${newTrip._id}/dispatch`, { notes: 'Dispatched immediately' });
+                    ToastManager.show('Trip created and dispatched', 'success');
+                } else {
+                    ToastManager.show('Trip draft saved', 'success');
+                }
+                
+                document.getElementById('createTripModal').style.display = 'none';
+                form.reset();
+                loadTrips();
+                populateDropdowns(); // Refresh availability
+            } catch (error) {
+                ToastManager.show(error.message || 'Failed to create trip', 'error');
+            }
+        }
+
+        async function dispatchTrip(id) {
+            try {
+                await ApiService.put(`/trips/${id}/dispatch`, { notes: 'Dispatched from dashboard' });
+                ToastManager.show('Trip dispatched', 'success');
+                loadTrips();
+            } catch (error) {
+                ToastManager.show(error.message || 'Failed to dispatch trip', 'error');
+            }
+        }
+        
+        async function completeTrip(id) {
+            try {
+                await ApiService.put(`/trips/${id}/complete`, { tripCost: 0, actualDistance: 0, fuelUsed: 0 });
+                ToastManager.show('Trip completed', 'success');
+                loadTrips();
+            } catch (error) {
+                ToastManager.show(error.message || 'Failed to complete trip', 'error');
+            }
+        }
+        
+        async function cancelTrip(id) {
+            const reason = prompt("Enter cancellation reason:");
+            if (!reason) return;
+            try {
+                await ApiService.put(`/trips/${id}/cancel`, { cancellationReason: reason });
+                ToastManager.show('Trip cancelled', 'success');
+                loadTrips();
+            } catch (error) {
+                ToastManager.show(error.message || 'Failed to cancel trip', 'error');
+            }
+        }
+
         document.querySelectorAll('[data-modal]').forEach(btn => {
             btn.addEventListener('click', () => document.getElementById(btn.dataset.modal).style.display = 'block');
         });

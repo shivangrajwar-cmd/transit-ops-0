@@ -195,109 +195,8 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>TRK-001</strong></td>
-                                        <td>Freightliner M2</td>
-                                        <td>2023 Freightliner M2 106</td>
-                                        <td>Truck</td>
-                                        <td>26,000 lbs</td>
-                                        <td>45,230 mi</td>
-                                        <td>$125,000</td>
-                                        <td><span class="badge badge-success"><span class="badge-dot"></span> Available</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>TRK-002</strong></td>
-                                        <td>Kenworth T680</td>
-                                        <td>2022 Kenworth T680</td>
-                                        <td>Truck</td>
-                                        <td>42,000 lbs</td>
-                                        <td>82,150 mi</td>
-                                        <td>$165,000</td>
-                                        <td><span class="badge badge-info"><span class="badge-dot"></span> On Trip</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>TRK-003</strong></td>
-                                        <td>Peterbilt 579</td>
-                                        <td>2023 Peterbilt 579</td>
-                                        <td>Truck</td>
-                                        <td>38,500 lbs</td>
-                                        <td>28,400 mi</td>
-                                        <td>$145,000</td>
-                                        <td><span class="badge badge-warning"><span class="badge-dot"></span> In Maintenance</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>VAN-001</strong></td>
-                                        <td>Mercedes Sprinter</td>
-                                        <td>2023 Mercedes-Benz Sprinter</td>
-                                        <td>Van</td>
-                                        <td>4,400 lbs</td>
-                                        <td>15,800 mi</td>
-                                        <td>$52,000</td>
-                                        <td><span class="badge badge-success"><span class="badge-dot"></span> Available</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>VAN-002</strong></td>
-                                        <td>Ford Transit</td>
-                                        <td>2022 Ford Transit 250</td>
-                                        <td>Van</td>
-                                        <td>3,600 lbs</td>
-                                        <td>52,300 mi</td>
-                                        <td>$48,000</td>
-                                        <td><span class="badge badge-info"><span class="badge-dot"></span> On Trip</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>TRL-001</strong></td>
-                                        <td>Utility 4000</td>
-                                        <td>2021 Utility 4000D-X</td>
-                                        <td>Trailer</td>
-                                        <td>45,000 lbs</td>
-                                        <td>N/A</td>
-                                        <td>$55,000</td>
-                                        <td><span class="badge badge-secondary"><span class="badge-dot"></span> Retired</span></td>
-                                        <td>
-                                            <div class="table-actions">
-                                                <button class="btn btn-sm btn-icon btn-outline" title="View"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Edit"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                <tbody id="vehiclesTableBody">
+                                    <tr><td colspan="9" style="text-align: center;">Loading vehicles...</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -334,21 +233,21 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Registration Number *</label>
-                            <input type="text" class="form-control" placeholder="e.g., TRK-001" required>
+                            <input type="text" id="veh-reg" class="form-control" placeholder="e.g., TRK-001" required>
                         </div>
                         <div class="form-group">
                             <label>Vehicle Name *</label>
-                            <input type="text" class="form-control" placeholder="e.g., Freightliner M2" required>
+                            <input type="text" id="veh-name" class="form-control" placeholder="e.g., Freightliner M2" required>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Vehicle Model *</label>
-                            <input type="text" class="form-control" placeholder="e.g., 2023 Freightliner M2 106" required>
+                            <input type="text" id="veh-model" class="form-control" placeholder="e.g., 2023 Freightliner M2 106" required>
                         </div>
                         <div class="form-group">
                             <label>Vehicle Type *</label>
-                            <select class="form-select" required>
+                            <select id="veh-type" class="form-select" required>
                                 <option value="">Select Type</option>
                                 <option value="truck">Truck</option>
                                 <option value="van">Van</option>
@@ -359,21 +258,21 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Maximum Load Capacity (lbs) *</label>
-                            <input type="number" class="form-control" placeholder="e.g., 26000" required>
+                            <input type="number" id="veh-capacity" class="form-control" placeholder="e.g., 26000" required>
                         </div>
                         <div class="form-group">
                             <label>Odometer (miles)</label>
-                            <input type="number" class="form-control" placeholder="e.g., 45230">
+                            <input type="number" id="veh-odometer" class="form-control" placeholder="e.g., 45230">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Acquisition Cost ($) *</label>
-                            <input type="number" class="form-control" placeholder="e.g., 125000" required>
+                            <input type="number" id="veh-cost" class="form-control" placeholder="e.g., 125000" required>
                         </div>
                         <div class="form-group">
                             <label>Status *</label>
-                            <select class="form-select" required>
+                            <select id="veh-status" class="form-select" required>
                                 <option value="available">Available</option>
                                 <option value="on-trip">On Trip</option>
                                 <option value="in-maintenance">In Maintenance</option>
@@ -390,8 +289,100 @@
         </div>
     </div>
     
+    <script src="js/api.js"></script>
     <script src="js/app.js"></script>
     <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadVehicles();
+        });
+
+        async function loadVehicles() {
+            try {
+                const response = await ApiService.get('/vehicles');
+                const vehicles = response.data.results || response.data;
+                const tbody = document.getElementById('vehiclesTableBody');
+                
+                if (!vehicles || vehicles.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align: center;">No vehicles found</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = '';
+                vehicles.forEach(v => {
+                    let badgeClass = 'badge-secondary';
+                    if (v.status === 'available') badgeClass = 'badge-success';
+                    else if (v.status === 'on-trip') badgeClass = 'badge-info';
+                    else if (v.status === 'in-maintenance') badgeClass = 'badge-warning';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${v.registrationNumber}</strong></td>
+                        <td>${v.name}</td>
+                        <td>${v.model}</td>
+                        <td style="text-transform: capitalize;">${v.type}</td>
+                        <td>${Utils.formatNumber(v.loadCapacity)} lbs</td>
+                        <td>${v.odometer ? Utils.formatNumber(v.odometer) + ' mi' : 'N/A'}</td>
+                        <td>${Utils.formatCurrency(v.acquisitionCost)}</td>
+                        <td><span class="badge ${badgeClass}"><span class="badge-dot"></span> <span style="text-transform: capitalize;">${v.status.replace('-', ' ')}</span></span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn btn-sm btn-icon btn-outline" title="Delete" onclick="deleteVehicle('${v._id}')" style="color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Error loading vehicles:', error);
+                ToastManager.show('Failed to load vehicles', 'error');
+            }
+        }
+
+        async function deleteVehicle(id) {
+            if(!confirm('Are you sure you want to delete this vehicle?')) return;
+            try {
+                await ApiService.delete(`/vehicles/${id}`);
+                ToastManager.show('Vehicle deleted', 'success');
+                loadVehicles();
+            } catch (error) {
+                ToastManager.show(error.message || 'Failed to delete vehicle', 'error');
+            }
+        }
+
+        document.getElementById('addVehicleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            const payload = {
+                registrationNumber: document.getElementById('veh-reg').value,
+                name: document.getElementById('veh-name').value,
+                model: document.getElementById('veh-model').value,
+                type: document.getElementById('veh-type').value,
+                loadCapacity: Number(document.getElementById('veh-capacity').value),
+                acquisitionCost: Number(document.getElementById('veh-cost').value),
+                status: document.getElementById('veh-status').value
+            };
+            
+            const odo = document.getElementById('veh-odometer').value;
+            if (odo) payload.odometer = Number(odo);
+
+            try {
+                submitBtn.disabled = true;
+                await ApiService.post('/vehicles', payload);
+                ToastManager.show('Vehicle created successfully', 'success');
+                
+                // Hide modal and reset form
+                document.getElementById('addVehicleModal').style.display = 'none';
+                e.target.reset();
+                
+                loadVehicles();
+            } catch (error) {
+                ToastManager.show(error.message || 'Failed to create vehicle', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+        
         // Modal toggle
         document.querySelectorAll('[data-modal]').forEach(btn => {
             btn.addEventListener('click', () => {
